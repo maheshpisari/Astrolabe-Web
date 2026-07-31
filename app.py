@@ -675,7 +675,17 @@ if "time_slider" not in st.session_state:
     st.session_state.time_slider = default_time
 
 with top_col1:
-    selected_date = st.date_input("📅 Select Date", default_date, on_change=lambda: st.session_state.update(time_slider=open_t))
+    # Define your custom historical and future limits
+    min_allowed_date = date(1980, 1, 1)
+    max_allowed_date = date(2050, 12, 31)
+    
+    selected_date = st.date_input(
+        "📅 Select Date", 
+        value=default_date, 
+        min_value=min_allowed_date, 
+        max_value=max_allowed_date,
+        on_change=lambda: st.session_state.update(time_slider=open_t)
+    )
 
 st.markdown(f"### {ticker} Market Trends Timeline")
 with st.spinner("Pre-calculating Nakshatra filters..."):
