@@ -5,6 +5,7 @@ import swisseph as swe
 import math
 import pandas as pd
 from datetime import date, datetime, timedelta, timezone, time
+from verified_signals import render_verified_signal_panel
 
 # --- THIS MUST BE THE FIRST STREAMLIT COMMAND ---
 st.set_page_config(layout="wide", page_title="Astrolabe Explorer")
@@ -715,6 +716,8 @@ tithi_banner_placeholder.markdown(
 )
 
 col_left, col_right = st.columns([6, 4], gap="large")
+
+render_verified_signal_panel(selected_date, selected_time)
 
 with col_left:
     st.subheader(f"Astrolabe Mapping ({selected_time.strftime('%H:%M')})")
